@@ -1,0 +1,184 @@
+:root {
+  --bg: hwb(110 9% 88%);
+  --panel: hwb(120 11% 88%);
+  --accent: #f2c14e;
+  --accent-2: #16a085;
+  --text: #1f2937;
+  --muted: #6b7280;
+}
+
+body {
+  background: linear-gradient(135deg, #fff9e8 0%, #f7f0de 100%);
+  color: #1f2937;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.navbar, .footer {
+  background: linear-gradient(90deg, #0f766e 0%, #0d9488 100%);
+}
+
+.navbar-brand, .navbar .nav-link, .btn-accent, .btn-outline-accent, .card-title {
+  color: #f2c14e;
+}
+
+.navbar .nav-link:hover, .navbar .nav-link:focus {
+  color: #fff7d6;
+}
+
+.card, .hero {
+  background: #fffdf7;
+  border: 1px solid #e8d7a9;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(43, 232, 144, 0.08);
+}
+
+.card-text, .card-body p, .list-group-item, .table, .table td, .table th, .form-label, .lead {
+  color: #374151;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #f2c14e 0%, #d4a11a 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(242,193,78,0.25);
+}
+
+.btn-outline-accent {
+  border: 2px solid #0f766e;
+  color: #0f766e;
+  background: transparent;
+}
+
+.btn-accent:hover, .btn-outline-accent:hover {
+  background: linear-gradient(135deg, #0f766e 0%, #0b5e57 100%);
+  color: #fff;
+  border-color: #0b5e57;
+}
+
+/* ---- MIISKA (TABLE) - HAGAAJIN MUHIIM AH ---- */
+.table {
+  background-color: #ffffff;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead th {
+  background-color: #f1f5f9 !important;
+  color: #0f1720 !important;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.table tbody tr {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.table tbody tr:nth-of-type(even) {
+  background-color: #f8fafc !important;
+}
+
+.table tbody tr:hover {
+  background-color: #fef3c7 !important;
+}
+
+.table td, .table th {
+  color: #1f2937 !important;
+  vertical-align: middle;
+  padding: 0.9rem 0.75rem;
+}
+
+/* Ka saar table-dark ee sababaynaya dhibaatada */
+.table-dark, .table-dark th, .table-dark td, .table-dark thead th {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+/* ---- BADGES/STATUS ---- */
+.badge {
+  font-weight: 600;
+  padding: 0.4em 0.8em;
+}
+
+/* ---- FORMS ---- */
+.form-control, .form-select {
+  background: #fff8e1;
+  color: #232523;
+  border: 1px solid #c8a93c;
+  box-shadow: inset 0 1px 2px rgba(200, 169, 60, 0.16);
+}
+
+.form-control::placeholder, .form-select::placeholder {
+  color: #6b7280;
+}
+
+.form-control:focus, .form-select:focus {
+  background: #fffdf4;
+  border-color: #f2c14e;
+  box-shadow: 0 0 0 0.2rem rgba(242, 193, 78, 0.22);
+  color: #1f2937;
+}
+
+.display-5, .display-6, h1, h2, h3, h4, h5 {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #0f1720;
+}
+
+img.card-img-top, img.img-fluid {
+  filter: brightness(1.0) contrast(1.0);
+}
+
+/* ---- BUTTONS EE MIISKA (Actions) ---- */
+.table .btn {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.table .btn-outline-success, .table .btn-outline-info {
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+.table .btn-outline-danger {
+  border-color: #dc2626;
+
+  color: #dc2626;
+}
+
+
+
+
+
+/* ---- XALKA SAXDA AH: Override Bootstrap table-dark variables ---- */
+.table,
+.table-dark {
+  --bs-table-bg: #ffffff !important;
+  --bs-table-color: #1f2937 !important;
+  --bs-table-striped-bg: #f8fafc !important;
+  --bs-table-striped-color: #1f2937 !important;
+  --bs-table-hover-bg: #fef3c7 !important;
+  --bs-table-hover-color: #1f2937 !important;
+  --bs-table-border-color: #e2e8f0 !important;
+  --bs-table-accent-bg: transparent !important;
+}
+
+.table > :not(caption) > * > * {
+  background-color: var(--bs-table-bg) !important;
+  color: var(--bs-table-color) !important;
+  border-bottom-width: 1px;
+  box-shadow: none !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: var(--bs-table-striped-bg) !important;
+  color: var(--bs-table-striped-color) !important;
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: var(--bs-table-hover-bg) !important;
+  color: var(--bs-table-hover-color) !important;
+}
+
+.table thead th {
+  background-color: #f1f5f9 !important;
+  color: #0f1720 !important;
+}

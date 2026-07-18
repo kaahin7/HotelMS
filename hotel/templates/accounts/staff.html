@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4">Staff management</h2>
+    <a class="btn btn-accent" href="{% url 'staff_create' %}">Add staff</a>
+</div>
+<table class="table table-dark table-striped">
+    <thead><tr><th>User</th><th>Position</th><th>Phone</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.get_full_name|default:user.username }}</td>
+        <td>{{ user.staff_profile.position }}</td>
+        <td>{{ user.staff_profile.phone }}</td>
+        <td>
+            <a class="btn btn-sm btn-outline-accent" href="{% url 'staff_update' user.id %}">Edit</a>
+            <form method="post" action="{% url 'staff_delete' user.id %}" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="h4 mb-3">{% if form_mode == 'edit' %}Edit staff{% else %}New staff{% endif %}</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3"><label class="form-label">Username</label><input class="form-control" name="username" value="{{ user_obj.username|default_if_none:'' }}" required></div>
+                <div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ user_obj.email|default_if_none:'' }}"></div>
+                <div class="mb-3"><label class="form-label">First name</label><input class="form-control" name="first_name" value="{{ user_obj.first_name|default_if_none:'' }}"></div>
+                <div class="mb-3"><label class="form-label">Last name</label><input class="form-control" name="last_name" value="{{ user_obj.last_name|default_if_none:'' }}"></div>
+                <div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" name="password"></div>
+                <div class="mb-3"><label class="form-label">Position</label><select class="form-select" name="position"><option value="Receptionist" {% if profile and profile.position == 'Receptionist' %}selected{% endif %}>Receptionist</option><option value="Housekeeping" {% if profile and profile.position == 'Housekeeping' %}selected{% endif %}>Housekeeping</option><option value="Manager" {% if profile and profile.position == 'Manager' %}selected{% endif %}>Manager</option><option value="Admin" {% if profile and profile.position == 'Admin' %}selected{% endif %}>Admin</option></select></div>
+                <div class="mb-3"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ profile.phone|default_if_none:'' }}"></div>
+                <button class="btn btn-accent" type="submit">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

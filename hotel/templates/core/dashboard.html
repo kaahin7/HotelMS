@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h3 class="h5">Today's check-ins</h3>
+            <p class="display-6">8</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h3 class="h5">Today's check-outs</h3>
+            <p class="display-6">4</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h3 class="h5">Occupancy</h3>
+            <p class="display-6">68%</p>
+        </div>
+    </div>
+</div>
+<div class="mt-4 d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-accent" href="{% url 'room_board' %}">Room status board</a>
+    <a class="btn btn-outline-accent" href="{% url 'reservation_list' %}">Reservations</a>
+    <a class="btn btn-outline-accent" href="{% url 'reports' %}">Reports</a>
+    {% if user.staff_profile.position == 'Admin' %}<a class="btn btn-outline-accent" href="{% url 'staff_management' %}">Staff management</a>{% endif %}
+</div>
+{% endblock %}

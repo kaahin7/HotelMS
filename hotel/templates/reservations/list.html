@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4">Reservations</h2>
+    <a class="btn btn-accent" href="{% url 'reservation_create' %}">New reservation</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-md-8"><input class="form-control" type="text" name="q" value="{{ q }}" placeholder="Search by customer or room"></div>
+    <div class="col-md-4"><button class="btn btn-accent w-100" type="submit">Search</button></div>
+</form>
+<table class="table table-dark table-striped">
+    <thead><tr><th>ID</th><th>Customer</th><th>Room</th><th>Check in</th><th>Check out</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for reservation in page_obj %}
+    <tr>
+        <td>{{ reservation.reservation_id }}</td>
+        <td>{{ reservation.customer.full_name }}</td>
+        <td>{{ reservation.room.room_number }}</td>
+        <td>{{ reservation.check_in_date }}</td>
+        <td>{{ reservation.check_out_date }}</td>
+        <td>{{ reservation.status }}</td>
+        <td>
+            <a class="btn btn-sm btn-outline-accent" href="{% url 'check_in' reservation.reservation_id %}">Check in guest</a>
+            <a class="btn btn-sm btn-outline-accent" href="{% url 'check_out' reservation.reservation_id %}">Check out guest</a>
+            <a class="btn btn-sm btn-outline-accent" href="{% url 'reservation_update' reservation.reservation_id %}">Edit</a>
+            <form method="post" action="{% url 'reservation_delete' reservation.reservation_id %}" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+            <a class="btn btn-sm btn-outline-accent" href="{% url 'invoice' reservation.reservation_id %}">Invoice</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<div class="d-flex justify-content-between">
+    {% if page_obj.has_previous %}<a class="btn btn-outline-accent" href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+    {% if page_obj.has_next %}<a class="btn btn-outline-accent" href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+</div>
+{% endblock %}

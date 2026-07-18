@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="h4 mb-3">{% if customer %}Edit customer{% else %}New customer{% endif %}</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3"><label class="form-label">Full name</label><input class="form-control" name="full_name" value="{{ customer.full_name|default:'' }}" required></div>
+                <div class="mb-3"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ customer.phone|default:'' }}" required></div>
+                <div class="mb-3"><label class="form-label">Email</label><input class="form-control" name="email" type="email" value="{{ customer.email|default:'' }}"></div>
+                <div class="mb-3"><label class="form-label">Address</label><input class="form-control" name="address" value="{{ customer.address|default:'' }}"></div>
+                <button class="btn btn-accent" type="submit">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

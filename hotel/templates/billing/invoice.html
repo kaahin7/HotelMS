@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+    <h2 class="h4">Invoice</h2>
+    <p><strong>Reservation ID:</strong> {{ reservation.reservation_id }}</p>
+    <p><strong>Guest:</strong> {{ reservation.customer.full_name }}</p>
+    <p><strong>Room:</strong> {{ reservation.room.room_number }}</p>
+    <p><strong>Room rate:</strong> ${{ reservation.room.price }}</p>
+    <h3 class="h5 mt-3">Service charges</h3>
+    <ul>
+    {% for charge in charges %}
+        <li>{{ charge.description }} - ${{ charge.amount }} ({{ charge.department }})</li>
+    {% endfor %}
+    </ul>
+    <h3 class="h5 mt-3">Payments</h3>
+    <ul>
+    {% for payment in payments %}
+        <li>${{ payment.amount }} on {{ payment.payment_date }}</li>
+    {% endfor %}
+    </ul>
+    <p class="fw-bold">Subtotal: ${{ subtotal }}</p>
+    <p class="fw-bold">Paid: ${{ paid }}</p>
+    <p class="fw-bold">Balance: ${{ balance }}</p>
+</div>
+<div class="card p-4 mt-3">
+    <h3 class="h5">Record payment</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3"><input class="form-control" type="number" step="0.01" name="payment_amount" placeholder="Payment amount"></div>
+        <button class="btn btn-accent" type="submit">Add payment</button>
+    </form>
+</div>
+<div class="card p-4 mt-3">
+    <h3 class="h5">Add service charge</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3"><input class="form-control" name="charge_description" placeholder="Description"></div>
+        <div class="mb-3"><input class="form-control" type="number" step="0.01" name="charge_amount" placeholder="Amount"></div>
+        <div class="mb-3"><select class="form-select" name="department"><option>Restaurant</option><option>Spa</option><option>Laundry</option></select></div>
+        <button class="btn btn-accent" type="submit">Add charge</button>
+    </form>
+</div>
+{% endblock %}

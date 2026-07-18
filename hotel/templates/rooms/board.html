@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="h4 mb-3">Room status board</h2>
+<div class="row row-cols-2 row-cols-md-4 g-3">
+    {% for room in rooms %}
+    <div class="col">
+        <div class="card p-3 status-card" data-room-id="{{ room.room_id }}">
+            <h5 class="card-title">{{ room.room_number }}</h5>
+            <p class="mb-1">{{ room.room_type }}</p>
+            <span class="badge bg-secondary">{{ room.status }}</span>
+            <select class="form-select mt-3" onchange="toggleStatus(this, {{ room.room_id }})">
+                <option value="Clean" {% if room.status == 'Clean' %}selected{% endif %}>Clean</option>
+                <option value="Dirty" {% if room.status == 'Dirty' %}selected{% endif %}>Dirty</option>
+                <option value="Occupied" {% if room.status == 'Occupied' %}selected{% endif %}>Occupied</option>
+                <option value="Maintenance" {% if room.status == 'Maintenance' %}selected{% endif %}>Maintenance</option>
+            </select>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-6"><div class="card p-4"><h3 class="h5">Occupancy trend</h3><canvas id="occupancyChart"></canvas></div></div>
+    <div class="col-md-6"><div class="card p-4"><h3 class="h5">Revenue by month</h3><canvas id="revenueChart"></canvas></div></div>
+    <div class="col-12"><div class="card p-4"><h3 class="h5">Housekeeping turnaround</h3><canvas id="roomStatusChart"></canvas></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const occupancyLabels = {{ occupancy_labels|safe }};
+const occupancyValues = {{ occupancy_values|safe }};
+const revenueLabels = {{ revenue_labels|safe }};
+const revenueValues = {{ revenue_values|safe }};
+const roomStatusLabels = {{ room_status_labels|safe }};
+const roomStatusValues = {{ room_status_values|safe }};
+const occupancyCtx=document.getElementById('occupancyChart');
+new Chart(occupancyCtx,{type:'line',data:{labels:occupancyLabels,datasets:[{label:'Occupancy %',data:occupancyValues,borderColor:'#c6a24b',fill:false}]}});
+const revenueCtx=document.getElementById('revenueChart');
+new Chart(revenueCtx,{type:'bar',data:{labels:revenueLabels,datasets:[{label:'Revenue',data:revenueValues,backgroundColor:'#0f766e'}]}});
+const roomStatusCtx=document.getElementById('roomStatusChart');
+new Chart(roomStatusCtx,{type:'doughnut',data:{labels:roomStatusLabels,datasets:[{data:roomStatusValues,backgroundColor:['#0f766e','#c6a24b','#ef4444','#64748b']}]}});
+</script>
+{% endblock %}

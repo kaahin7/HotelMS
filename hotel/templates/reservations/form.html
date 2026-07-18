@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h2 class="h4 mb-3">{% if reservation %}Edit reservation{% else %}New reservation{% endif %}</h2>
+            <form id="reservation-form" method="post">
+                {% csrf_token %}
+                <div class="mb-3"><label class="form-label">Check in</label><input class="form-control" type="date" name="check_in_date" id="check_in_date" value="{{ reservation.check_in_date|default:'' }}" required></div>
+                <div class="mb-3"><label class="form-label">Check out</label><input class="form-control" type="date" name="check_out_date" id="check_out_date" value="{{ reservation.check_out_date|default:'' }}" required></div>
+                <div class="mb-3"><label class="form-label">Customer</label><select class="form-select" name="customer" required>{% for customer in customers %}<option value="{{ customer.customer_id }}" {% if reservation and reservation.customer_id == customer.customer_id %}selected{% endif %}>{{ customer.full_name }}</option>{% endfor %}</select></div>
+                <div class="mb-3"><label class="form-label">Room</label><select class="form-select" name="room" required>{% for room in rooms %}<option value="{{ room.room_id }}" {% if reservation and reservation.room_id == room.room_id %}selected{% endif %}>{{ room.room_number }} · {{ room.room_type }}</option>{% endfor %}</select></div>
+                <div class="mb-3"><label class="form-label">Status</label><select class="form-select" name="status"><option value="Booked" {% if reservation and reservation.status == 'Booked' %}selected{% endif %}>Booked</option><option value="Checked-in" {% if reservation and reservation.status == 'Checked-in' %}selected{% endif %}>Checked-in</option><option value="Checked-out" {% if reservation and reservation.status == 'Checked-out' %}selected{% endif %}>Checked-out</option><option value="Cancelled" {% if reservation and reservation.status == 'Cancelled' %}selected{% endif %}>Cancelled</option></select></div>
+                <button class="btn btn-accent" type="submit">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
